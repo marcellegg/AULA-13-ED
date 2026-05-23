@@ -1,0 +1,112 @@
+#include <iostream>
+#include <list>
+
+using namespace std;
+class Pessoa {
+public:
+    string nome;
+    int idade;
+
+    Pessoa(string n, int i) {
+        nome = n;
+        idade = i;
+    }
+};
+class Fila {
+private:
+    list<Pessoa> fila;
+public:
+    void enfileirar(string nome, int idade) {
+        fila.push_back(Pessoa(nome, idade));
+    }
+    void enfileirarPrioridade(string nome, int idade) {
+        Pessoa novaPessoa(nome, idade);
+        if (idade > 60) {
+            auto it = fila.begin();
+            while (it != fila.end() && it->idade > 60) {
+                ++it;
+            }
+
+            fila.insert(it, novaPessoa);
+        } else {
+            fila.push_back(novaPessoa);
+        }
+    }
+    void desenfileirar() {
+        if (fila.empty()) {
+            cout << "Fila vazia!" << endl;
+            return;
+        }
+        cout << "Atendendo: " << fila.front().nome << endl;
+        fila.pop_front();
+    }
+    void mostrarFila() {
+
+        if (fila.empty()) {
+            cout << "Fila vazia!" << endl;
+            return;
+        }
+        cout << "\nFila de atendimento:\n";
+        for (auto pessoa : fila) {
+            cout << pessoa.nome
+                 << " - Idade: "
+                 << pessoa.idade << endl;
+        }
+    }
+};
+int main() {
+
+    cout << "===== FILA SEM REGRA =====\n";
+
+    Fila filaNormal;
+
+    filaNormal.enfileirar("Snoopy", 25);
+    filaNormal.enfileirar("Kitty", 40);
+    filaNormal.enfileirar("Arthur", 72);
+    filaNormal.enfileirar("Ana", 33);
+    filaNormal.enfileirar("Paulo", 65);
+    filaNormal.enfileirar("Mina", 18);
+    filaNormal.enfileirar("Fernanda", 55);
+    filaNormal.enfileirar("Rubens", 80);
+    filaNormal.enfileirar("Hana", 29);
+    filaNormal.enfileirar("Patricia", 45);
+    filaNormal.enfileirar("Beatriz", 61);
+    filaNormal.enfileirar("Maria", 37);
+    filaNormal.enfileirar("Mavelyn", 20);
+    filaNormal.enfileirar("Cesar", 50);
+    filaNormal.enfileirar("Marcelle", 27);
+
+    filaNormal.mostrarFila();
+    cout << "\nDesenfileirando...\n";
+    filaNormal.desenfileirar();
+    filaNormal.mostrarFila();
+
+    cout << "\n\n===== FILA COM PRIORIDADE =====\n";
+
+    Fila filaPrioridade;
+
+    filaPrioridade.enfileirarPrioridade("Ana", 25);
+    filaPrioridade.enfileirarPrioridade("Carlos", 40);
+    filaPrioridade.enfileirarPrioridade("Maria", 72);
+    filaPrioridade.enfileirarPrioridade("Pedro", 33);
+    filaPrioridade.enfileirarPrioridade("Lucia", 65);
+    filaPrioridade.enfileirarPrioridade("Joao", 18);
+    filaPrioridade.enfileirarPrioridade("Fernanda", 55);
+    filaPrioridade.enfileirarPrioridade("Roberto", 80);
+    filaPrioridade.enfileirarPrioridade("Julia", 29);
+    filaPrioridade.enfileirarPrioridade("Patricia", 45);
+    filaPrioridade.enfileirarPrioridade("Marcos", 61);
+    filaPrioridade.enfileirarPrioridade("Paulo", 37);
+    filaPrioridade.enfileirarPrioridade("Bianca", 20);
+    filaPrioridade.enfileirarPrioridade("Ricardo", 50);
+    filaPrioridade.enfileirarPrioridade("Clara", 27);
+
+    filaPrioridade.mostrarFila();
+
+    cout << "\nDesenfileirando...\n";
+    filaPrioridade.desenfileirar();
+
+    filaPrioridade.mostrarFila();
+
+    return 0;
+}
